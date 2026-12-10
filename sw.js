@@ -1,5 +1,4 @@
-
-const CACHE = "investment-hq-v3";
+const CACHE = "investment-hq-v5";
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE)
