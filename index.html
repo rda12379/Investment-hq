@@ -53,13 +53,13 @@ button,input,select{font:inherit}button{cursor:pointer}.shell{display:grid;grid-
       </div></div>
     </div>
     <div class="card"><div class="panelhead"><h2>Watchlist snapshot</h2><button class="btn" onclick="showPage('watchlist')">View watchlist →</button></div><div class="tablewrap"><table class="watchtable"><thead><tr><th>INSTRUMENT</th><th>IDENTITY</th><th>RESEARCH FOCUS</th><th>STATUS</th></tr></thead><tbody id="overviewWatch"></tbody></table></div></div>
-    <div class="notice">Historical starting point loaded from earlier conversations. These are not confirmed current holdings. Quantities and average prices may be outdated; latest prices are intentionally blank. Update each position before relying on totals. GBP totals exclude non-GBP positions until currency conversion is connected.</div>
+    <div class="notice">Portfolio quantities reflect the positions currently recorded in Investment HQ. Check average prices and enter latest prices before relying on valuations. GBP totals exclude non-GBP positions until currency conversion is connected.</div>
   </section>
 
   <section class="section" id="portfolio">
     <div class="sectionhead"><div><h2>My portfolio</h2><div class="small">Your actual positions, kept separate from research ideas.</div></div><button class="btn primary" onclick="openModal('holding')">＋ Add holding</button></div>
     <div class="grid stats"><div class="card"><div class="statlabel">Invested cost</div><div class="metric" id="costTotal">—</div></div><div class="card"><div class="statlabel">Current value</div><div class="metric" id="valueTotal">—</div></div><div class="card"><div class="statlabel">Unrealised P/L</div><div class="metric" id="plTotal">—</div></div><div class="card"><div class="statlabel">Positions</div><div class="metric" id="holdingsTotal">0</div></div></div>
-    <div class="notice">Historical starting records only — check that each position is still held. Enter or correct the average price and latest price using Edit. GBP totals exclude USD and EUR positions; no currency conversion is applied.</div><div id="holdingsList" class="holding-grid"></div><div class="empty" id="holdingsEmpty">No holdings yet. Add a position to get started.</div>
+    <div class="notice">Your current recorded positions. Check average prices and enter latest prices using Edit. GBP totals exclude USD and EUR positions; no currency conversion is applied.</div><div id="holdingsList" class="holding-grid"></div><div class="empty" id="holdingsEmpty">No holdings yet. Add a position to get started.</div>
   </section>
 
   <section class="section" id="watchlist">
@@ -132,7 +132,7 @@ const seedWatch=[
  {name:"NVIDIA",ticker:"NVDA",type:"Equity",focus:"AI demand, earnings, guidance",verify:"NASDAQ listing"}
 ];
 const historicalHoldings=[
- {name:"Alba Mineral Resources",ticker:"ALBA",account:"Historical holding — account to confirm",qty:6000000,currency:"GBP",avg:null,last:null,note:"Latest quantity mentioned: 6m; average price not recorded exactly."},
+ {name:"Arkadian Strategic Metals",ticker:"AKN",account:"Historical holding — account to confirm",qty:6000000,currency:"GBP",avg:null,last:null,note:"Formerly Alba Mineral Resources (ALBA); current name and ticker updated. Historical quantity: 6m; average price not recorded exactly."},
  {name:"Oxford BioDynamics",ticker:"OBD",account:"Account to confirm",qty:41359,currency:"GBP",avg:0.0032,last:null,note:"Historical average recorded 11 Nov 2025."},
  {name:"Tullow Oil",ticker:"TLW",account:"Account to confirm",qty:10800,currency:"GBP",avg:0.1057,last:null,note:"Historical position; listing/status should be checked."},
  {name:"Argo Blockchain",ticker:"ARB",account:"Account to confirm",qty:10000,currency:"GBP",avg:0.05,last:null,note:"Historical position; later LSE delisting discussed."},
@@ -148,19 +148,29 @@ const historicalHoldings=[
 let state=JSON.parse(localStorage.getItem("ihq_state")||"null")||{watch:seedWatch,holdings:[]};
 if(!state.holdings.length&&!state.historicalSeeded){state.holdings=historicalHoldings;state.historicalSeeded=true;localStorage.setItem("ihq_state",JSON.stringify(state));}
 const coverageSeed=[
- {id:"ALBA",name:"Alba Mineral Resources",symbol:"ALBA.L",market:"AIM / London",currency:"GBp",note:"Confirm current listing and provider symbol."},
- {id:"OBD",name:"Oxford BioDynamics",symbol:"OBD.L",market:"AIM / London",currency:"GBp",note:"AIM quote coverage needs checking."},
- {id:"TLW",name:"Tullow Oil",symbol:"TLW.L",market:"London",currency:"GBp",note:"Confirm current trading/listing status."},
- {id:"ARB",name:"Argo Blockchain — legacy LSE line",symbol:"ARB.L",market:"Legacy London listing",currency:"GBp",note:"Do not substitute Nasdaq ARBK automatically; ADS is a different instrument."},
- {id:"ARBK",name:"Argo Blockchain — Nasdaq ADS",symbol:"ARBK",market:"Nasdaq",currency:"USD",note:"Separate instrument from the historic LSE ordinary shares."},
- {id:"CAN",name:"Canaan",symbol:"CAN",market:"Nasdaq",currency:"USD",note:"US listing."},
- {id:"NVVE",name:"Nuvve",symbol:"NVVE",market:"US OTC / listing status to verify",currency:"USD",note:"Verify current venue and quote eligibility."},
- {id:"ACCH",name:"Accendra Health",symbol:"ACCH",market:"OTCQB",currency:"USD",note:"Historical NYSE ticker ACH changed; verify current venue and symbol."},
- {id:"BE",name:"Bloom Energy",symbol:"BE",market:"NYSE",currency:"USD",note:"US listing."},
- {id:"DVLT",name:"Datavault AI",symbol:"DVLT",market:"OTC / status to verify",currency:"USD",note:"Check current venue and whether quote is active."},
- {id:"VTGN",name:"Vistagen",symbol:"VTGN",market:"Nasdaq",currency:"USD",note:"US listing."}
+ {id:"AKN",name:"Arkadian Strategic Metals",symbol:"AKN.L",market:"AIM / London",currency:"GBp",note:"Formerly Alba Mineral Resources. 1,500-for-1 consolidation; broker-confirmed holding quantity is 4,000 shares. Test provider quote availability."},
+ {id:"TLW",name:"Tullow Oil",symbol:"TLW.L",market:"London Stock Exchange",currency:"GBp",note:"Confirm current listing and provider quote eligibility."},
+ {id:"CAN",name:"Canaan",symbol:"CAN",market:"Nasdaq",currency:"USD",note:"US-listed ordinary shares; check quote frequency and permissions."},
+ {id:"NVVE",name:"Nuvve",symbol:"NVVE",market:"OTCQB",currency:"USD",note:"Moved from Nasdaq to OTCQB; confirm active quote availability."},
+ {id:"BE",name:"Bloom Energy",symbol:"BE",market:"NYSE",currency:"USD",note:"US-listed ordinary shares; check quote frequency and permissions."},
+ {id:"VTGN",name:"Vistagen",symbol:"VTGN",market:"Nasdaq",currency:"USD",note:"US-listed ordinary shares; check quote frequency and permissions."}
 ];
-let coverage=JSON.parse(localStorage.getItem("ihq_coverage")||"null")||coverageSeed.map(x=>({...x,provider:"Not tested",status:"pending",price:"",timestamp:"",frequency:"Unknown",sourceNote:""}));
+let coverageStored=JSON.parse(localStorage.getItem("ihq_coverage")||"null");
+let coverage=coverageSeed.map(seed=>{
+ const old=(coverageStored||[]).find(x=>x.id===seed.id || (seed.id==="AKN" && (x.id==="ALBA" || x.symbol==="ALBA.L")));
+ return {...seed,provider:old?.provider||"Not tested",status:old?.status||"pending",price:old?.price||"",timestamp:old?.timestamp||"",frequency:old?.frequency||"Unknown",sourceNote:old?.sourceNote||""};
+});
+// Migrate saved Arkadian holding and retain the broker-confirmed post-consolidation quantity.
+state.holdings.forEach(h=>{
+ if((h.ticker||"").toUpperCase()==="ALBA" || (h.name||"").toLowerCase()==="alba mineral resources" || (h.ticker||"").toUpperCase()==="AKN"){
+  h.name="Arkadian Strategic Metals"; h.ticker="AKN";
+  if(Number(h.qty)===6000000) h.qty=4000;
+  h.note="Formerly Alba Mineral Resources. 1,500-for-1 consolidation; broker-confirmed post-consolidation quantity: 4,000 shares.";
+ }
+});
+localStorage.setItem("ihq_state",JSON.stringify(state));
+localStorage.setItem("ihq_coverage",JSON.stringify(coverage));
+
 function saveCoverage(){localStorage.setItem("ihq_coverage",JSON.stringify(coverage));renderCoverage()}
 function renderCoverage(){const filter=document.getElementById("coverageFilter")?.value||"all",items=coverage.filter(x=>filter==="all"||(filter==="pending"&&x.status==="pending")||(filter==="returned"&&x.status==="returned")||(filter==="unavailable"&&x.status==="unavailable"));document.getElementById("coverageCount").textContent=coverage.length+" instruments";document.getElementById("coverageAvailable").textContent=coverage.filter(x=>x.status==="returned").length+" quotes returned";document.getElementById("coveragePending").textContent=coverage.filter(x=>x.status==="pending").length+" still to test";document.getElementById("coverageList").innerHTML=items.map(x=>`<article class="coverage-card"><div style="display:flex;justify-content:space-between;gap:8px"><div><h3>${esc(x.name)}</h3><div class="coverage-meta">${esc(x.symbol)} · ${esc(x.market)} · ${esc(x.currency)}</div></div><span class="tag ${x.status==="returned"?"green":x.status==="unavailable"?"red":"amber"}">${x.status==="returned"?"Quote returned":x.status==="unavailable"?"Unavailable":"Not tested"}</span></div><div class="coverage-fields"><label>Provider<input class="field" value="${esc(x.provider||"")}" data-cov="${x.id}" data-key="provider" placeholder="e.g. FMP"></label><label>Test result<select class="field" data-cov="${x.id}" data-key="status"><option value="pending" ${x.status==="pending"?"selected":""}>Not tested</option><option value="returned" ${x.status==="returned"?"selected":""}>Quote returned</option><option value="unavailable" ${x.status==="unavailable"?"selected":""}>Unavailable</option></select></label><label>Latest price<input class="field" value="${esc(x.price||"")}" data-cov="${x.id}" data-key="price" placeholder="Price"></label><label>Update timestamp<input class="field" value="${esc(x.timestamp||"")}" data-cov="${x.id}" data-key="timestamp" placeholder="Date / time / timezone"></label><label>Update frequency<select class="field" data-cov="${x.id}" data-key="frequency"><option ${x.frequency==="Unknown"?"selected":""}>Unknown</option><option ${x.frequency==="Real-time"?"selected":""}>Real-time</option><option ${x.frequency==="Delayed"?"selected":""}>Delayed</option><option ${x.frequency==="End-of-day"?"selected":""}>End-of-day</option></select></label><label>Notes<input class="field" value="${esc(x.sourceNote||"")}" data-cov="${x.id}" data-key="sourceNote" placeholder="Source / restrictions"></label></div><div class="coverage-meta" style="margin-top:9px">${esc(x.note)}</div></article>`).join("")||'<div class="empty">No instruments match this filter.</div>';document.querySelectorAll("[data-cov]").forEach(el=>el.addEventListener("change",()=>{const item=coverage.find(x=>x.id===el.dataset.cov);if(item){item[el.dataset.key]=el.value;saveCoverage()}}))}
 function resetCoverage(){if(confirm("Clear all recorded provider test results?")){coverage=coverageSeed.map(x=>({...x,provider:"Not tested",status:"pending",price:"",timestamp:"",frequency:"Unknown",sourceNote:""}));saveCoverage()}}
