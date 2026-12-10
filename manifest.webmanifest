@@ -1,0 +1,9 @@
+{
+  "name": "Investment HQ",
+  "short_name": "Investment HQ",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#080e19",
+  "theme_color": "#0b1220",
+  "description": "Private investment research and portfolio dashboard"
+}

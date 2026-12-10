@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1220">
+<title>Investment HQ</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#080e19;--panel:#101a2a;--panel2:#142136;--line:#223149;--text:#edf3fb;--muted:#91a2b9;--cyan:#56c7df;--green:#39d6a0;--red:#ff7185;--amber:#f5c46a;--shadow:0 12px 32px #0005}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -20%,#173452 0,transparent 42%),var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+button,input,select{font:inherit}button{cursor:pointer}.shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh}.side{background:#0b1422eF;border-right:1px solid var(--line);padding:24px 16px;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:11px;padding:4px 9px 26px}.logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#54d6e9,#4779ff);display:grid;place-items:center;color:#07111d;font-weight:900;font-size:18px}.brand strong{font-size:17px;letter-spacing:.3px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.5px;text-transform:uppercase}.navlabel{color:#64758c;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:12px 11px 7px}.nav button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:#9dafc5;padding:11px;border-radius:9px;text-align:left;margin:2px 0}.nav button.active,.nav button:hover{background:#1a2b42;color:#fff}.nav .ico{width:19px;text-align:center;color:var(--cyan)}.sidefoot{position:absolute;bottom:20px;left:18px;right:18px;color:#71839b;font-size:11px;border-top:1px solid var(--line);padding-top:15px}.main{padding:28px clamp(18px,3vw,42px);max-width:1600px;width:100%;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:25px}.eyebrow{color:var(--cyan);font-size:10px;letter-spacing:1.7px;text-transform:uppercase;font-weight:700}.top h1{font-size:25px;margin:3px 0 0;letter-spacing:-.5px}.topright{display:flex;align-items:center;gap:10px}.status{display:flex;align-items:center;gap:7px;border:1px solid #25443f;background:#102b2a;padding:7px 11px;border-radius:30px;color:#8ee6c8;font-size:11px}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 9px var(--green)}.btn{border:1px solid var(--line);background:#16243a;color:var(--text);padding:9px 13px;border-radius:8px}.btn.primary{background:linear-gradient(135deg,#31b9ce,#4779ff);border:0;color:#07111d;font-weight:800}.btn:hover{filter:brightness(1.15)}.grid{display:grid;gap:14px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:15px}.card{background:linear-gradient(145deg,#111e30,#0e1827);border:1px solid var(--line);border-radius:13px;padding:17px;box-shadow:var(--shadow)}.statlabel{color:var(--muted);font-size:11px;display:flex;justify-content:space-between}.statvalue{font-size:25px;font-weight:750;letter-spacing:-.7px;margin:8px 0 2px}.sub{font-size:11px;color:#71839b}.panelgrid{grid-template-columns:1.45fr 1fr;margin-bottom:15px}.panelhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}.panelhead h2{font-size:14px;margin:0}.muted{color:var(--muted)}.chart{height:185px;position:relative;overflow:hidden;border-radius:8px;background:linear-gradient(180deg,#12253a66,transparent)}.chart svg{width:100%;height:100%}.chartnote{font-size:10px;color:#71839b;margin-top:7px}.watchtable{width:100%;border-collapse:collapse}.watchtable th{text-align:left;color:#71839b;font-size:10px;font-weight:600;padding:9px 6px;border-bottom:1px solid var(--line)}.watchtable td{padding:11px 6px;border-bottom:1px solid #1b2a3e;font-size:12px}.watchtable tr:last-child td{border:0}.ticker{font-weight:750}.company{display:block;color:#8192a9;font-size:10px}.tag{font-size:10px;border-radius:5px;padding:3px 7px;background:#182b40;color:#a8bfd6;white-space:nowrap}.tag.green{background:#12372f;color:#74e0bd}.tag.amber{background:#3b2e19;color:#f2cb80}.tag.red{background:#3c202b;color:#ff9aaa}.feed{display:grid;gap:12px}.feeditem{display:flex;gap:11px;align-items:flex-start}.feedicon{width:29px;height:29px;flex:none;border-radius:8px;background:#1b3047;display:grid;place-items:center;color:var(--cyan)}.feeditem strong{font-size:12px}.feeditem p{margin:2px 0 0;color:#8799b0;font-size:11px}.section{display:none}.section.active{display:block}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:4px 0 17px}.sectionhead h2{font-size:18px;margin:0}.toolbar{display:flex;gap:8px;flex-wrap:wrap}.field{background:#0b1524;border:1px solid #2a3b52;color:var(--text);padding:9px 10px;border-radius:7px;min-width:0}.field::placeholder{color:#65768b}.tablewrap{overflow:auto}.empty{padding:25px;text-align:center;color:#7f91a8;font-size:12px}.notice{border:1px solid #55482d;background:#292315;color:#e8ce92;padding:12px 14px;border-radius:9px;font-size:11px;margin:15px 0}.twocol{grid-template-columns:1fr 1fr}.metric{font-size:20px;font-weight:700}.modalback{display:none;position:fixed;inset:0;background:#0009;z-index:5;align-items:center;justify-content:center;padding:16px}.modalback.show{display:flex}.modal{width:min(480px,100%);background:#111e30;border:1px solid #344760;border-radius:14px;padding:20px;box-shadow:0 25px 80px #0009}.modal h3{margin:0 0 14px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.formgrid label{font-size:10px;color:var(--muted);display:grid;gap:5px}.formgrid .wide{grid-column:1/-1}.modalactions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.small{font-size:10px;color:#74869d}.mobilemenu{display:none}
+@media(max-width:950px){.stats{grid-template-columns:repeat(2,1fr)}.panelgrid{grid-template-columns:1fr}.shell{grid-template-columns:205px 1fr}.side{padding:20px 11px}}
+@media(max-width:650px){.shell{display:block}.side{height:auto;position:relative;padding:12px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:3px 6px 10px}.nav{display:flex;overflow:auto;gap:4px}.navlabel,.sidefoot{display:none}.nav button{width:auto;white-space:nowrap;padding:8px 10px;font-size:11px}.nav .ico{display:none}.main{padding:18px 13px}.top{align-items:flex-start}.top h1{font-size:21px}.status{display:none}.stats{gap:9px}.card{padding:13px}.statvalue{font-size:21px}.twocol{grid-template-columns:1fr}.watchtable{min-width:540px}.formgrid{grid-template-columns:1fr}.formgrid .wide{grid-column:auto}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="side">
+  <div class="brand"><div class="logo">IH</div><div><strong>Investment HQ</strong><small>Intelligence terminal</small></div></div>
+  <div class="navlabel">Workspace</div>
+  <nav class="nav">
+    <button class="active" data-page="overview"><span class="ico">▦</span>Overview</button>
+    <button data-page="portfolio"><span class="ico">◫</span>My portfolio</button>
+    <button data-page="watchlist"><span class="ico">◎</span>Watchlist</button>
+    <button data-page="research"><span class="ico">⌕</span>AI research</button>
+    <button data-page="alerts"><span class="ico">♧</span>Alerts</button>
+  </nav>
+  <div class="navlabel">Tools</div>
+  <nav class="nav">
+    <button data-page="dilution"><span class="ico">％</span>Dilution lab</button>
+    <button data-page="settings"><span class="ico">⚙</span>Settings & data</button>
+  </nav>
+  <div class="sidefoot">PRIVATE WORKSPACE · PROTOTYPE<br>Market data not connected</div>
+</aside>
+<main class="main">
+  <header class="top"><div><div class="eyebrow">Your private investment workspace</div><h1 id="pageTitle">Market overview</h1></div><div class="topright"><div class="status"><span class="dot"></span>Prototype online</div><button class="btn" id="exportBtn">Export data ↓</button></div></header>
+
+  <section class="section active" id="overview">
+    <div class="grid stats">
+      <div class="card"><div class="statlabel">Portfolio value <span>◈</span></div><div class="statvalue" id="totalValue">—</div><div class="sub">Add holdings to calculate</div></div>
+      <div class="card"><div class="statlabel">Unrealised P/L <span>↗</span></div><div class="statvalue" id="totalPL">—</div><div class="sub">Based on entered prices</div></div>
+      <div class="card"><div class="statlabel">Portfolio positions <span>▤</span></div><div class="statvalue" id="positionCount">0</div><div class="sub">Across your accounts</div></div>
+      <div class="card"><div class="statlabel">Watchlist companies <span>◎</span></div><div class="statvalue" id="watchCount">9</div><div class="sub">Research universe</div></div>
+    </div>
+    <div class="grid panelgrid">
+      <div class="card"><div class="panelhead"><h2>Portfolio performance</h2><span class="tag">Awaiting holdings</span></div><div class="chart"><svg viewBox="0 0 600 190" preserveAspectRatio="none"><defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4fc6df" stop-opacity=".25"/><stop offset="1" stop-color="#4fc6df" stop-opacity="0"/></linearGradient></defs><path d="M0 145 C55 139 60 150 105 126 S170 130 215 104 S275 117 315 86 S385 99 430 67 S500 77 600 35 L600 190 L0 190Z" fill="url(#area)" opacity=".45"/><path d="M0 145 C55 139 60 150 105 126 S170 130 215 104 S275 117 315 86 S385 99 430 67 S500 77 600 35" fill="none" stroke="#56c7df" stroke-width="2.5" stroke-dasharray="6 5" opacity=".65"/></svg></div><div class="chartnote">Illustrative placeholder line only — no historical performance data connected.</div></div>
+      <div class="card"><div class="panelhead"><h2>Research priorities</h2><span class="tag amber">To verify</span></div><div class="feed">
+        <div class="feeditem"><div class="feedicon">⌕</div><div><strong>Verify instrument identities</strong><p>Confirm ticker, exchange and token contract where relevant.</p></div></div>
+        <div class="feeditem"><div class="feedicon">％</div><div><strong>Track share issuance</strong><p>Placings, warrants, conversions and dilution calculations.</p></div></div>
+        <div class="feeditem"><div class="feedicon">◷</div><div><strong>Upcoming catalysts</strong><p>Results, operational updates and regulatory milestones.</p></div></div>
+      </div></div>
+    </div>
+    <div class="card"><div class="panelhead"><h2>Watchlist snapshot</h2><button class="btn" onclick="showPage('watchlist')">View watchlist →</button></div><div class="tablewrap"><table class="watchtable"><thead><tr><th>INSTRUMENT</th><th>IDENTITY</th><th>RESEARCH FOCUS</th><th>STATUS</th></tr></thead><tbody id="overviewWatch"></tbody></table></div></div>
+    <div class="notice">Historical starting point loaded from earlier conversations. These are not confirmed current holdings. Quantities and average prices may be outdated; latest prices are intentionally blank. Update each position before relying on totals. GBP totals exclude non-GBP positions until currency conversion is connected.</div>
+  </section>
+
+  <section class="section" id="portfolio">
+    <div class="sectionhead"><div><h2>My portfolio</h2><div class="small">Your actual positions, kept separate from research ideas.</div></div><button class="btn primary" onclick="openModal('holding')">＋ Add holding</button></div>
+    <div class="grid stats"><div class="card"><div class="statlabel">Invested cost</div><div class="metric" id="costTotal">—</div></div><div class="card"><div class="statlabel">Current value</div><div class="metric" id="valueTotal">—</div></div><div class="card"><div class="statlabel">Unrealised P/L</div><div class="metric" id="plTotal">—</div></div><div class="card"><div class="statlabel">Positions</div><div class="metric" id="holdingsTotal">0</div></div></div>
+    <div class="small" style="margin:0 0 10px">Portfolio totals currently include GBP positions only. USD / EUR positions are shown in their own currency; no FX conversion is applied.</div><div class="card tablewrap"><table class="watchtable"><thead><tr><th>COMPANY</th><th>ACCOUNT</th><th>QUANTITY</th><th>CCY</th><th>AVERAGE</th><th>LAST PRICE</th><th>VALUE</th><th>P/L</th><th></th></tr></thead><tbody id="holdingsBody"></tbody></table><div class="empty" id="holdingsEmpty">Historical positions will appear here. Update quantities and prices as needed.</div></div>
+  </section>
+
+  <section class="section" id="watchlist">
+    <div class="sectionhead"><div><h2>Research watchlist</h2><div class="small">Companies and assets you're considering — not assumed holdings.</div></div><button class="btn primary" onclick="openModal('watch')">＋ Add to watchlist</button></div>
+    <div class="card tablewrap"><table class="watchtable"><thead><tr><th>INSTRUMENT</th><th>TYPE</th><th>RESEARCH PRIORITY</th><th>IDENTITY CHECK</th><th></th></tr></thead><tbody id="watchBody"></tbody></table></div>
+  </section>
+
+  <section class="section" id="research">
+    <div class="sectionhead"><div><h2>AI research centre</h2><div class="small">Research workflow and analyst instructions.</div></div></div>
+    <div class="grid twocol">
+      <div class="card"><div class="panelhead"><h2>Research queue</h2><span class="tag amber">Not connected</span></div><div class="feed">
+        <div class="feeditem"><div class="feedicon">1</div><div><strong>Identity verification</strong><p>Confirm each ticker, listing venue or token contract before fetching data.</p></div></div>
+        <div class="feeditem"><div class="feedicon">2</div><div><strong>Primary-source collection</strong><p>Company announcements, investor relations and regulatory filings.</p></div></div>
+        <div class="feeditem"><div class="feedicon">3</div><div><strong>Financial analysis</strong><p>Cash runway, debt, revenue, share count, warrants and dilution.</p></div></div>
+        <div class="feeditem"><div class="feedicon">4</div><div><strong>Materiality assessment</strong><p>Only meaningful developments should trigger an alert.</p></div></div>
+      </div></div>
+      <div class="card"><h2 style="font-size:14px;margin-top:0">Agent operating rules</h2><p class="muted" style="font-size:12px">You are my independent investment research analyst. Monitor my portfolio and separate watchlist. Prioritise primary sources. Verify instrument identity. Analyse announcements, earnings, contracts, fundraising, share issuance, warrants, dilution, cash, debt and material market changes. Quantify dilution when inputs are available. Separate facts from interpretation. Include dates, links, calculations and uncertainty. Never invent prices or data. Notify only on material developments. Never execute trades or change broker accounts.</p><button class="btn" onclick="copyRules()">Copy agent instructions</button></div>
+    </div>
+    <div class="notice">The research centre is a workflow prototype. Connecting the AI engine and source feeds is a later integration step; this page does not independently fetch news or market data.</div>
+  </section>
+
+  <section class="section" id="alerts">
+    <div class="sectionhead"><div><h2>Important alerts</h2><div class="small">Material events only. Alerts will appear here once research feeds are connected.</div></div></div>
+    <div class="card"><div class="empty">No alerts yet.<br><br>Planned alert categories: dilution and placings, cash/debt warnings, suspensions, delistings, major contracts, results surprises and verified material price movements.</div></div>
+  </section>
+
+  <section class="section" id="dilution">
+    <div class="sectionhead"><div><h2>Dilution lab</h2><div class="small">Model the effect of a new share issue on existing shareholders.</div></div></div>
+    <div class="grid twocol">
+      <div class="card"><h2 style="font-size:14px;margin-top:0">New share issue inputs</h2><div class="formgrid">
+        <label class="wide">Existing shares in issue<input class="field" id="existing" type="number" min="0" placeholder="e.g. 500000000"></label>
+        <label class="wide">New shares issued<input class="field" id="newshares" type="number" min="0" placeholder="e.g. 100000000"></label>
+        <label class="wide">Your existing shares (optional)<input class="field" id="yours" type="number" min="0" placeholder="e.g. 2500000"></label>
+      </div><button class="btn primary" style="margin-top:14px" onclick="calcDilution()">Calculate dilution</button></div>
+      <div class="card"><h2 style="font-size:14px;margin-top:0">Results</h2><div class="statlabel">New shares as % of enlarged capital</div><div class="statvalue" id="dilutionPct">—</div><div class="statlabel" style="margin-top:15px">Reduction in existing ownership</div><div class="statvalue" id="ownershipPct">—</div><div class="statlabel" style="margin-top:15px">Your new ownership percentage</div><div class="metric" id="yourPct">—</div><div class="small" style="margin-top:8px">Assumes no other share changes and no participation by existing holders.</div></div>
+    </div>
+  </section>
+
+  <section class="section" id="settings">
+    <div class="sectionhead"><div><h2>Settings & data</h2><div class="small">Your prototype data is saved in this browser on this device.</div></div></div>
+    <div class="grid twocol">
+      <div class="card"><h2 style="font-size:14px;margin-top:0">Data management</h2><p class="muted" style="font-size:12px">Export a JSON backup before changing devices. Importing and cloud synchronisation will be added in a later version.</p><button class="btn" onclick="exportData()">Export backup</button> <button class="btn" onclick="document.getElementById('importFile').click()">Import backup</button><input id="importFile" type="file" accept=".json,application/json" hidden onchange="importData(event)"></div>
+      <div class="card"><h2 style="font-size:14px;margin-top:0">System status</h2><div class="feed"><div class="feeditem"><div class="feedicon">✓</div><div><strong>Local dashboard</strong><p>Working in this browser.</p></div></div><div class="feeditem"><div class="feedicon">○</div><div><strong>Market data</strong><p>Not connected.</p></div></div><div class="feeditem"><div class="feedicon">○</div><div><strong>AI research API</strong><p>Not connected.</p></div></div><div class="feeditem"><div class="feedicon">○</div><div><strong>Cloud sync</strong><p>Not configured.</p></div></div></div></div>
+    </div>
+    <div class="notice">Privacy: do not enter broker passwords, API secrets or other credentials here. This prototype stores entries locally in your browser and is not encrypted or synced to a secure server.</div>
+  </section>
+</main>
+</div>
+
+<div class="modalback" id="modalBack"><div class="modal"><h3 id="modalTitle">Add</h3><div id="modalFields" class="formgrid"></div><div class="modalactions"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="saveModal()">Save</button></div></div></div>
+<script>
+const seedWatch=[
+ {name:"Arkadian Strategic Metals",ticker:"AKN",type:"Equity",focus:"Funding, exploration, dilution",verify:"Verify ticker / exchange"},
+ {name:"Canaan",ticker:"CAN",type:"Equity",focus:"Mining operations, BTC exposure",verify:"NASDAQ listing"},
+ {name:"Billions Network",ticker:"BILLN?",type:"Token / security",focus:"Tokenomics, adoption, identity",verify:"Verify exact asset / contract"},
+ {name:"Tullow Oil",ticker:"TLW",type:"Equity",focus:"Debt, production, oil prices",verify:"Verify current listing status"},
+ {name:"Bloom Energy",ticker:"BE",type:"Equity",focus:"AI energy demand, earnings",verify:"NYSE listing"},
+ {name:"Anthropic",ticker:"PRIVATE",type:"Private company",focus:"Funding, products, valuation",verify:"Not publicly listed"},
+ {name:"Strategy",ticker:"MSTR",type:"Equity",focus:"Bitcoin holdings, financing",verify:"NASDAQ listing"},
+ {name:"Bitcoin",ticker:"BTC",type:"Cryptoasset",focus:"Price, flows, market structure",verify:"Asset identity verified"},
+ {name:"NVIDIA",ticker:"NVDA",type:"Equity",focus:"AI demand, earnings, guidance",verify:"NASDAQ listing"}
+];
+const historicalHoldings=[
+ {name:"Alba Mineral Resources",ticker:"ALBA",account:"Historical holding — account to confirm",qty:6000000,currency:"GBP",avg:null,last:null,note:"Latest quantity mentioned: 6m; average price not recorded exactly."},
+ {name:"Oxford BioDynamics",ticker:"OBD",account:"Account to confirm",qty:41359,currency:"GBP",avg:0.0032,last:null,note:"Historical average recorded 11 Nov 2025."},
+ {name:"Tullow Oil",ticker:"TLW",account:"Account to confirm",qty:10800,currency:"GBP",avg:0.1057,last:null,note:"Historical position; listing/status should be checked."},
+ {name:"Argo Blockchain",ticker:"ARB",account:"Account to confirm",qty:10000,currency:"GBP",avg:0.05,last:null,note:"Historical position; later LSE delisting discussed."},
+ {name:"Canaan",ticker:"CAN",account:"Account to confirm",qty:7760,currency:"USD",avg:0.38,last:null,note:"Historical quantity and average; verify still held."},
+ {name:"Nuvve",ticker:"NVVE",account:"Account to confirm",qty:300,currency:"USD",avg:9.63,last:null,note:"Historical quantity and average; verify still held."},
+ {name:"Accendra Health",ticker:"ACH",account:"Trading 212 CFD",qty:12985.9,currency:"USD",avg:0.1603,last:null,note:"Historical CFD position; verify still open."},
+ {name:"Accendra Health",ticker:"ACH",account:"Ordinary shares",qty:1978.118,currency:"USD",avg:0.2454,last:null,note:"Historical ordinary-share position; verify still held."},
+ {name:"Bloom Energy",ticker:"BE",account:"Trading 212 CFD share-equivalents",qty:15.2464784,currency:"USD",avg:195.30,last:null,note:"Historical position recorded 30 Oct 2026."},
+ {name:"Datavault AI",ticker:"DVLT",account:"Trading 212 CFD",qty:10396.012,currency:"USD",avg:null,last:null,note:"Historical CFD quantity recorded 27 Oct 2026; average not captured in retrieved record."},
+ {name:"Datavault AI",ticker:"DVLT",account:"SIPP",qty:193.392,currency:"USD",avg:null,last:null,note:"Historical SIPP quantity recorded 27 Oct 2026; average not captured in retrieved record."},
+ {name:"Vistagen",ticker:"VTGN",account:"Account to confirm",qty:610,currency:"USD",avg:null,last:null,note:"Historical quantity recorded 27 Sep 2026; average not captured."}
+];
+let state=JSON.parse(localStorage.getItem("ihq_state")||"null")||{watch:seedWatch,holdings:[]};
+if(!state.holdings.length&&!state.historicalSeeded){state.holdings=historicalHoldings;state.historicalSeeded=true;localStorage.setItem("ihq_state",JSON.stringify(state));}
+let modalMode=null;
+function persist(){localStorage.setItem("ihq_state",JSON.stringify(state));render()}
+function money(n,c="GBP"){if(n===null||n===undefined||n==="")return "Update needed";return new Intl.NumberFormat("en-GB",{style:"currency",currency:c,maximumFractionDigits:6}).format(n)}
+function num(n){return Number(n||0)}
+function showPage(id){document.querySelectorAll(".section").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x.dataset.page===id));document.getElementById("pageTitle").textContent=({overview:"Market overview",portfolio:"My portfolio",watchlist:"Research watchlist",research:"AI research centre",alerts:"Important alerts",dilution:"Dilution lab",settings:"Settings & data"})[id];}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+function render(){
+ const hs=state.holdings, gbp=hs.filter(h=>(h.currency||"GBP")==="GBP"&&h.avg!==null&&h.last!==null), invested=gbp.reduce((s,h)=>s+h.qty*h.avg,0), value=gbp.reduce((s,h)=>s+h.qty*h.last,0), pl=value-invested;
+ document.getElementById("totalValue").textContent=gbp.length?money(value):"—";
+ document.getElementById("totalPL").textContent=gbp.length?money(pl):"—";
+ document.getElementById("totalPL").style.color=pl>=0?"var(--green)":"var(--red)";
+ document.getElementById("positionCount").textContent=hs.length;
+ document.getElementById("watchCount").textContent=state.watch.length;
+ document.getElementById("costTotal").textContent=gbp.length?money(invested):"—";
+ document.getElementById("valueTotal").textContent=gbp.length?money(value):"—";
+ document.getElementById("plTotal").textContent=gbp.length?money(pl):"—";
+ document.getElementById("plTotal").style.color=pl>=0?"var(--green)":"var(--red)";
+ document.getElementById("holdingsTotal").textContent=hs.length;
+ document.getElementById("holdingsEmpty").style.display=hs.length?"none":"block";
+ document.getElementById("holdingsBody").innerHTML=hs.map((h,i)=>{const c=h.currency||"GBP",ready=h.avg!==null&&h.avg!==undefined&&h.last!==null&&h.last!==undefined;return `<tr><td><span class="ticker">${esc(h.ticker)}</span><span class="company">${esc(h.name)}${h.note?" · "+esc(h.note):""}</span></td><td>${esc(h.account)}</td><td>${Number(h.qty).toLocaleString("en-GB")}</td><td>${money(h.avg,c)}</td><td>${money(h.last,c)}</td><td>${ready?money(h.qty*h.last,c):"—"}</td><td style="color:${ready?(h.last>=h.avg?'var(--green)':'var(--red)'):'var(--muted)'}">${ready?money(h.qty*(h.last-h.avg),c):"Awaiting prices"}</td><td><button class="btn" onclick="openModal('holding',${i})">Edit</button> <button class="btn" onclick="removeHolding(${i})">×</button></td></tr>`}).join("");
+ const rows=state.watch.map((w,i)=>`<tr><td><span class="ticker">${esc(w.ticker)}</span><span class="company">${esc(w.name)}</span></td><td>${esc(w.type)}</td><td>${esc(w.focus)}</td><td><span class="tag amber">${esc(w.verify)}</span></td><td><button class="btn" onclick="removeWatch(${i})">×</button></td></tr>`).join("");
+ document.getElementById("watchBody").innerHTML=rows;
+ document.getElementById("overviewWatch").innerHTML=state.watch.slice(0,6).map(w=>`<tr><td><span class="ticker">${esc(w.ticker)}</span><span class="company">${esc(w.name)}</span></td><td>${esc(w.type)}</td><td>${esc(w.focus)}</td><td><span class="tag amber">Research pending</span></td></tr>`).join("");
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function openModal(mode,index=null){modalMode=mode;editingIndex=index;document.getElementById("modalBack").classList.add("show");let current=(mode==="holding"&&index!==null)?state.holdings[index]:{};let fields=mode==="holding"?[
+ ["name","Company name","text",""],["ticker","Ticker","text",""],["account","Account / broker","text","Trading 212"],["qty","Quantity","number",""],["currency","Currency","select","GBP"],["avg","Average purchase price","number",""],["last","Latest price (manual entry)","number",""]
+]:[["name","Company / asset","text",""],["ticker","Ticker / identifier","text",""],["type","Instrument type","text","Equity"],["focus","Research focus","text",""],["verify","Identity verification note","text","To verify"]];
+ document.getElementById("modalTitle").textContent=mode==="holding"?(index===null?"Add portfolio holding":"Edit portfolio holding"):"Add watchlist instrument";
+ document.getElementById("modalFields").innerHTML=fields.map(f=>`<label class="${f[0]==="focus"||f[0]==="verify"?"wide":""}">${f[1]}${f[2]==="select"?`<select class="field" id="f_${f[0]}"><option>GBP</option><option>USD</option><option>EUR</option></select>`:`<input class="field" id="f_${f[0]}" type="${f[2]}" placeholder="${f[3]}" ${f[2]==="number"?'step="any"':''}>`}</label>`).join("");
+ if(mode==="holding"&&index!==null){for(const k of ["name","ticker","account","qty","avg","last","currency"]){const el=document.getElementById("f_"+k);if(el)el.value=current[k]??(k==="currency"?"GBP":"");}}
+}
+let editingIndex=null;
+function closeModal(){document.getElementById("modalBack").classList.remove("show")}
+function saveModal(){let get=k=>document.getElementById("f_"+k).value.trim();if(modalMode==="holding"){let h={name:get("name"),ticker:get("ticker"),account:get("account"),qty:num(get("qty")),currency:get("currency")||"GBP",avg:get("avg")===""?null:num(get("avg")),last:get("last")===""?null:num(get("last"))};if(!h.name||!h.ticker||!h.qty){alert("Please enter company, ticker and quantity.");return}if(editingIndex!==null)state.holdings[editingIndex]={...state.holdings[editingIndex],...h,note:""};else state.holdings.push(h)}else{let w={name:get("name"),ticker:get("ticker"),type:get("type")||"Equity",focus:get("focus"),verify:get("verify")||"To verify"};if(!w.name||!w.ticker){alert("Please enter a company and identifier.");return}state.watch.push(w)}editingIndex=null;closeModal();persist()}
+function removeHolding(i){if(confirm("Remove this holding?")){state.holdings.splice(i,1);persist()}}
+function removeWatch(i){if(confirm("Remove this watchlist entry?")){state.watch.splice(i,1);persist()}}
+function calcDilution(){let old=num(document.getElementById("existing").value),fresh=num(document.getElementById("newshares").value),mine=num(document.getElementById("yours").value);if(old<=0||fresh<0){alert("Enter valid existing and new share counts.");return}let enlarged=old+fresh;document.getElementById("dilutionPct").textContent=(fresh/enlarged*100).toFixed(3)+"%";document.getElementById("ownershipPct").textContent=(fresh/enlarged*100).toFixed(3)+"%";document.getElementById("yourPct").textContent=mine>0?(mine/enlarged*100).toFixed(5)+"%":"Not entered"}
+function exportData(){let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="investment-hq-backup.json";a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.watch)||!Array.isArray(d.holdings))throw Error();state=d;persist();alert("Backup imported.")}catch{alert("That file is not a valid Investment HQ backup.")}};r.readAsText(f)}
+function copyRules(){let t="You are my independent investment research analyst. Monitor my portfolio and separate watchlist. Prioritise primary sources. Verify instrument identity. Analyse announcements, earnings, contracts, fundraising, share issuance, warrants, dilution, cash, debt and material market changes. Quantify dilution when inputs are available. Separate facts from interpretation. Include dates, links, calculations and uncertainty. Never invent prices or data. Notify only on material developments. Never execute trades or change broker accounts.";navigator.clipboard?.writeText(t).then(()=>alert("Instructions copied.")).catch(()=>alert(t))}
+document.getElementById("exportBtn").onclick=exportData;
+render();
+if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>
